@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Diff Platform - Automobile Documentation</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📄 PDF Diff Platform</h1>
+                <p class="subtitle">Track changes in automotive documentation</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="card">
+                    <h2>Compare PDF Documents</h2>
+                    <p class="help-text">Upload two versions of your PDF and specify the chapter to compare</p>
+
+                    <form id="compareForm" class="upload-form">
+                        <!-- Old PDF Upload -->
+                        <div class="file-input-group">
+                            <label for="oldPdf" class="file-label">
+                                <span class="label-text">📁 Original PDF (Old Version)</span>
+                            </label>
+                            <div class="file-drop-zone" id="oldPdfZone">
+                                <input type="file" id="oldPdf" name="oldPdf" accept=".pdf" required>
+                                <div class="drop-zone-content">
+                                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <p class="drop-text">Drag & drop or <span class="browse-link">browse</span></p>
+                                    <p class="file-name" id="oldPdfName"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- New PDF Upload -->
+                        <div class="file-input-group">
+                            <label for="newPdf" class="file-label">
+                                <span class="label-text">📁 Updated PDF (New Version)</span>
+                            </label>
+                            <div class="file-drop-zone" id="newPdfZone">
+                                <input type="file" id="newPdf" name="newPdf" accept=".pdf" required>
+                                <div class="drop-zone-content">
+                                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <p class="drop-text">Drag & drop or <span class="browse-link">browse</span></p>
+                                    <p class="file-name" id="newPdfName"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chapter Input -->
+                        <div class="input-group">
+                            <label for="chapterName" class="input-label">
+                                <span class="label-text">📖 Chapter Name</span>
+                            </label>
+                            <input type="text" id="chapterName" name="chapterName"
+                                placeholder="e.g., Chapter 1, Introduction, Safety Guidelines" required
+                                class="text-input">
+                            <p class="input-hint">Enter chapter name, or type <strong>ALL</strong> to compare entire
+                                document (case-insensitive)</p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-primary" id="compareBtn">
+                            <span class="btn-text">🔍 Compare Documents</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="card">
+                    <div class="progress-content">
+                        <div class="spinner"></div>
+                        <h3 id="progressText">Processing PDFs...</h3>
+                        <p id="progressDetail">Extracting and comparing content</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card">
+                    <h2>✅ Comparison Complete</h2>
+
+                    <!-- Summary Stats -->
+                    <div class="stats-grid" id="statsGrid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalChanges">0</div>
+                            <div class="stat-label">Total Changes</div>
+                        </div>
+                        <div class="stat-card stat-add">
+                            <div class="stat-value" id="additions">0</div>
+                            <div class="stat-label">Additions</div>
+                        </div>
+                        <div class="stat-card stat-delete">
+                            <div class="stat-value" id="deletions">0</div>
+                            <div class="stat-label">Deletions</div>
+                        </div>
+                        <div class="stat-card stat-modify">
+                            <div class="stat-value" id="modifications">0</div>
+                            <div class="stat-label">Modifications</div>
+                        </div>
+                        <div class="stat-card stat-table">
+                            <div class="stat-value" id="tableChanges">0</div>
+                            <div class="stat-label">Table Cell Changes</div>
+                        </div>
+                    </div>
+
+                    <!-- Color Legend -->
+                    <div class="legend">
+                        <h3>Color Legend</h3>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #ccffcc;"></span>
+                                <span>Green = Added content</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #ffcccc;"></span>
+                                <span>Red = Deleted content</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #ffffcc;"></span>
+                                <span>Yellow = Modified content</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download Button -->
+                    <div class="action-buttons">
+                        <button class="btn-primary btn-download" id="downloadBtn">
+                            <span class="btn-text">📥 Download Diff Report</span>
+                        </button>
+                        <button class="btn-secondary" id="newComparisonBtn">
+                            <span class="btn-text">🔄 New Comparison</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="card error-card">
+                    <h2>❌ Error</h2>
+                    <p id="errorMessage" class="error-message"></p>
+                    <button class="btn-secondary" id="retryBtn">
+                        <span class="btn-text">🔄 Try Again</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built for automotive industry documentation management</p>
+            <p class="footer-note">Supports text and table detection • Line-level diff tracking</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

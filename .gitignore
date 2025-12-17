@@ -1,0 +1,19 @@
+# User requested ignores
+uploads/
+__pycache__/
+.vscode/
+venv/
+
+# Generated outputs
+outputs/
+
+# System and Misc
+.DS_Store
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+
+response.json
+CHAPTER_NAMES_GUIDE.md
