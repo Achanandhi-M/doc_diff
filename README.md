@@ -217,16 +217,7 @@ Performance depends on:
 - Number of tables
 - Chapter size
 
-## Future Enhancements
 
-- [ ] OCR support for scanned PDFs (Tesseract integration)
-- [ ] Batch comparison (multiple chapters at once)
-- [ ] Side-by-side visual diff viewer
-- [ ] Export to Word/HTML formats
-- [ ] Database storage for comparison history
-- [ ] User authentication and team collaboration
-- [ ] API rate limiting and quotas
-- [ ] Docker containerization
 
 ## Technology Stack
 
@@ -236,8 +227,3 @@ Performance depends on:
 - **PDF Generation**: ReportLab
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
 - **Server**: Uvicorn (ASGI)
-
-
----
-
-**Built with ❤️ for automotive documentation management**
